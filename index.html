@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>小唐专属粒子特效</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+    
+    <!-- 替换后的 MediaPipe 引入地址 -->
+    <script src="https://unpkg.com/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <video id="video-input" style="display:none"></video>
+
+    <div class="ui-panel">
+        <h2>✨ 粒子控制器 ✨</h2>
+        <div class="control-group">
+            <label>请选择召唤阵：</label>
+            <div class="btn-group">
+                <button onclick="window.changePattern('sphere')">🔮 球体</button>
+                <button onclick="window.changePattern('cube')">🧊 立方</button>
+                <!-- 新增的按钮 -->
+                <button onclick="window.changePattern('xiaotang')" style="background:#ff0055; font-weight:bold;">❤️ 小唐专属</button>
+            </div>
+        </div>
+        <div class="control-group">
+            <label>粒子光效颜色：</label>
+            <input type="color" id="colorPicker" value="#00ffff">
+        </div>
+        <button id="fullscreenBtn" class="full-btn">全屏沉浸模式</button>
+        <div class="status">手势状态: <span id="status-text">等待检测...</span></div>
+        <div class="tips">💡 提示：张开手掌发散，握紧拳头召唤</div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
